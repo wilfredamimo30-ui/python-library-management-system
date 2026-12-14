@@ -1,15 +1,15 @@
 
 # Python Library Management System
 
-A command-line Library Management System built with Python and SQLite. The application allows users to manage a collection of books through an interactive menu, with persistent storage in an SQLite database.
+A command-line Library Management System built with Python and SQLite. It allows users to manage a collection of books through an interactive menu, with persistent database storage.
 
 ## Features
 
 - View all available books.
-- Add new books to the library.
-- Search for books using partial title matches.
+- Add new books.
+- Search using partial book titles.
 - Remove books by title.
-- Prevent duplicate book entries, including case-insensitive duplicates.
+- Prevent duplicate entries, including case-insensitive duplicates.
 - Store book records persistently using SQLite.
 - Automatically initialize the database with sample books.
 - Validate user input and handle invalid menu selections.
@@ -21,21 +21,33 @@ A command-line Library Management System built with Python and SQLite. The appli
 - Python `sqlite3` module
 - Python `unittest` module
 
+## Screenshots
+
+### Application Main Menu
+
+![Application Main Menu](screenshots/main-menu.png)
+
+### Book Management
+
+![Book Management](screenshots/book-management.png)
+
+### Automated Test Results
+
+![Automated Test Results](screenshots/automated-tests.png)
+
 ## Project Structure
 
 ```text
 python-library-management-system/
-│
 ├── data/
 │   └── library.db
-│
 ├── docs/
-│
 ├── screenshots/
-│
+│   ├── main-menu.png
+│   ├── book-management.png
+│   └── automated-tests.png
 ├── tests/
 │   └── test_database.py
-│
 ├── database.py
 ├── main.py
 ├── library_managements_v1.py
@@ -56,7 +68,7 @@ Clone the repository:
 git clone https://github.com/wilfredamimo30-ui/python-library-management-system.git
 ```
 
-Navigate into the project directory:
+Navigate into the project:
 
 ```bash
 cd python-library-management-system
@@ -68,25 +80,25 @@ Run the application:
 python3 main.py
 ```
 
-The application initializes the SQLite database automatically if it does not already exist.
+The SQLite database is initialized automatically when the application starts.
 
 ## Running Automated Tests
 
-The project includes automated unit tests covering database operations.
-
-Run the tests from the project root:
+Run the test suite from the project root:
 
 ```bash
 python3 -m unittest discover -s tests -v
 ```
 
-The test suite uses temporary databases to avoid modifying the application's actual library database.
+The project includes seven automated unit tests covering database initialization, adding books, duplicate prevention, searching, removing books, and empty database handling.
+
+Tests use temporary databases and do not modify the application's main database.
 
 ## Database
 
-The application uses SQLite for persistent data storage.
+The application uses SQLite for persistent storage.
 
-The database contains a `books` table with:
+The `books` table contains:
 - A unique book ID.
 - A book title.
 - Case-insensitive duplicate prevention.
