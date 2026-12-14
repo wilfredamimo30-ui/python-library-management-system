@@ -1,32 +1,54 @@
 
 # Python Library Management System
 
-An interactive command-line library management application built with Python and SQLite. The application allows users to manage a collection of books while maintaining records in a persistent database.
+A command-line Library Management System built with Python and SQLite. The application allows users to manage a collection of books through an interactive menu, with persistent storage in an SQLite database.
 
 ## Features
 
 - View all available books.
 - Add new books to the library.
-- Prevent duplicate book entries.
-- Search using full or partial book titles.
-- Remove books from the collection.
-- Automatically sort books alphabetically.
-- Store book records permanently using SQLite.
+- Search for books using partial title matches.
+- Remove books by title.
+- Prevent duplicate book entries, including case-insensitive duplicates.
+- Store book records persistently using SQLite.
 - Automatically initialize the database with sample books.
-- Validate empty inputs and invalid menu selections.
+- Validate user input and handle invalid menu selections.
 
-## Technologies
+## Technologies Used
 
 - Python 3
 - SQLite
-- Python sqlite3 module
-- Git and GitHub
+- Python `sqlite3` module
+- Python `unittest` module
+
+## Project Structure
+
+```text
+python-library-management-system/
+│
+├── data/
+│   └── library.db
+│
+├── docs/
+│
+├── screenshots/
+│
+├── tests/
+│   └── test_database.py
+│
+├── database.py
+├── main.py
+├── library_managements_v1.py
+├── README.md
+└── .gitignore
+```
 
 ## Requirements
 
-- Python 3. No external Python packages are required.
+- Python 3.10 or later
+- No external Python packages required.
 
-## Installation and Usage
+## Installation and Setup
 
 Clone the repository:
 
@@ -46,28 +68,38 @@ Run the application:
 python3 main.py
 ```
 
-The SQLite database is automatically created in the `data/` directory when the application first runs.
+The application initializes the SQLite database automatically if it does not already exist.
 
-## Project Structure
+## Running Automated Tests
 
-```text
-python-library-management-system/
-├── main.py
-├── database.py
-├── data/
-│   └── library.db
-├── README.md
-├── .gitignore
-└── library_managements_v1.py
+The project includes automated unit tests covering database operations.
+
+Run the tests from the project root:
+
+```bash
+python3 -m unittest discover -s tests -v
 ```
+
+The test suite uses temporary databases to avoid modifying the application's actual library database.
+
+## Database
+
+The application uses SQLite for persistent data storage.
+
+The database contains a `books` table with:
+- A unique book ID.
+- A book title.
+- Case-insensitive duplicate prevention.
 
 ## Future Improvements
 
-- Borrower registration and management.
-- Book borrowing and return tracking.
-- Automated unit testing.
-- Improved database reporting.
+- Add book categories and author information.
+- Introduce a graphical user interface.
+- Add book borrowing and return management.
+- Improve reporting and library statistics.
 
-## Project Background
+## Author
 
-This project builds on Python programming fundamentals, extending basic list and tuple exercises into an interactive application with persistent SQLite storage.
+**Wilfred Amimo**
+
+GitHub: https://github.com/wilfredamimo30-ui
