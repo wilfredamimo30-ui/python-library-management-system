@@ -1,18 +1,20 @@
 
 # Python Library Management System
-# Version 2.0 - Interactive CLI Application
+# Version 3.0 - SQLite Database Integration
 
-books = [
-    "The Alchemist",
-    "1984",
-    "Pride and Prejudice",
-    "To Kill a Mockingbird",
-    "The Great Gatsby"
-]
+from database import (
+    initialize_database,
+    get_all_books,
+    add_book as save_book,
+    search_books,
+    remove_book as delete_book
+)
 
 
 def display_books():
-    """Display all books in the library."""
+    """Display all books stored in the database."""
+    books = get_all_books()
+
     print("\n========== AVAILABLE BOOKS ==========")
 
     if not books:
@@ -20,27 +22,23 @@ def display_books():
         return
 
     for number, book in enumerate(books, start=1):
-        print(f"{number}. {book}")
+        print(f"{number}. {book[1]}")
 
     print(f"\nTotal books: {len(books)}")
 
 
 def add_book():
-    """Add a new book to the library."""
+    """Add a new book to the database."""
     title = input("\nEnter the book title: ").strip()
 
     if not title:
         print("Book title cannot be empty.")
         return
 
-    if any(book.lower() == title.lower() for book in books):
+    if save_book(title):
+        print(f"Successfully added: {title}")
+    else:
         print("This book already exists in the library.")
-        return
-
-    books.append(title)
-    books.sort()
-
-    print(f"Successfully added: {title}")
 
 
 def search_book():
@@ -51,34 +49,34 @@ def search_book():
         print("Please enter a book title.")
         return
 
-    matches = [
-        book for book in books
-        if title.lower() in book.lower()
-    ]
+    matches = search_books(title)
 
     if matches:
         print("\nSearch results:")
         for book in matches:
-            print(f"- {book}")
+            print(f"- {book[1]}")
     else:
         print("No matching book was found.")
 
 
 def remove_book():
-    """Remove a book from the library."""
+    """Remove a book from the database."""
     title = input("\nEnter the title to remove: ").strip()
 
-    for book in books:
-        if book.lower() == title.lower():
-            books.remove(book)
-            print(f"Successfully removed: {book}")
-            return
+    if not title:
+        print("Please enter a book title.")
+        return
 
-    print("Book not found in the library.")
+    if delete_book(title):
+        print(f"Successfully removed: {title}")
+    else:
+        print("Book not found in the library.")
 
 
 def main():
-    """Run the library management menu."""
+    """Run the library management application."""
+    initialize_database()
+
     while True:
         print("\n====================================")
         print("     LIBRARY MANAGEMENT SYSTEM")
@@ -109,3 +107,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
